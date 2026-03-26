@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Trang chủ</title>
+
+<style>
+  body {
+    font-family: Arial;
+    margin: 40px;
+    background-color: #f5f5f5;
+  }
+
+  h1 {
+    color: #333;
+  }
+
+  li {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+  }
+
+  a {
+    color: blue;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: red;
+  }
+
+  button {
+    margin-top: 5px;
+    padding: 5px 10px;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Danh sách bài viết</h1>
+
+<a href="/blogposts/new">Tạo bài viết mới</a>
+
+<ul>
+<% posts.forEach(post => { %>
+<li>
+<strong><%= post.title %></strong><br>
+<span><%= post.body %></span><br>
+
+<a href="/blogposts/<%= post._id %>">Xem chi tiết</a>
+
+<!-- 🔥 NÚT XÓA -->
+<form action="/blogposts/delete/<%= post._id %>" method="POST">
+  <button type="submit">Xóa</button>
+</form>
+<a href="/blogposts/edit/<%= post._id %>">Sửa</a>
+</li>
+<hr>
+<% }) %>
+</ul>
+
+</body>
+</html>
